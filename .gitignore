@@ -1,0 +1,28 @@
+# ==========================
+# Root Git Ignore
+# ==========================
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Environment Files
+backend/.env
+frontend/.env.local
+
+# Firebase Admin SDK
+backend/firebase-adminsdk.json
+
+# Build Output
+.next/
+dist/
+build/
