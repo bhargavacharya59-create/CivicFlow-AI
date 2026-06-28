@@ -178,7 +178,7 @@ export default function ReportsSection() {
               <div className={cn('w-8 h-8 rounded-xl mx-auto flex items-center justify-center mb-2', k.color)}>
                 <Icon size={15} className={k.iconColor} />
               </div>
-              <p className="text-xl font-bold text-slate-800">{k.value}</p>
+              <p className="text-xl font-bold text-slate-800 dark:text-white">{k.value}</p>
               <p className="text-[10px] text-slate-400 mt-0.5 leading-tight">{k.label}</p>
               <p className={cn('text-[10px] font-medium mt-1 flex items-center justify-center gap-0.5',
                 k.trendUp ? 'text-green-600' : 'text-red-500')}>
@@ -218,20 +218,20 @@ export default function ReportsSection() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50/80">
+              <tr className="bg-slate-50/80 dark:bg-slate-700/50">
                 {['ID','Citizen','Issue','Ward','Priority','Status','Assigned Team','Submitted','Action'].map(h => (
-                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap">{h}</th>
+                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-slate-50 dark:divide-slate-700">
               <AnimatePresence initial={false}>
                 {filtered.map((r, i) => (
                   <motion.tr key={r.id}
                     initial={{ opacity:0, backgroundColor:'#dbeafe' }}
                     animate={{ opacity:1, backgroundColor:'transparent' }}
                     transition={{ delay: i < 3 ? 0 : i * 0.02, duration: 0.5 }}
-                    className="hover:bg-slate-50/60 transition">
+                    className="hover:bg-slate-50/60 dark:hover:bg-slate-700/40 transition">
                     <td className="px-4 py-3 font-mono text-xs text-primary-600 font-bold">{r.id}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
@@ -240,7 +240,7 @@ export default function ReportsSection() {
                           {r.citizenName.slice(0,2).toUpperCase()}
                         </div>
                         <div>
-                          <p className="text-slate-700 text-xs font-medium">{r.citizenName}</p>
+                          <p className="text-slate-700 dark:text-slate-200 text-xs font-medium">{r.citizenName}</p>
                           <p className="text-slate-400 text-[10px]">{r.phone}</p>
                         </div>
                       </div>
@@ -248,7 +248,7 @@ export default function ReportsSection() {
                     <td className="px-4 py-3">
                       <span className="flex items-center gap-1.5">
                         <span>{issueEmoji[r.issueType]}</span>
-                        <span className="capitalize text-slate-600 text-xs">{r.issueType.replace(/-/g,' ')}</span>
+                        <span className="capitalize text-slate-600 dark:text-slate-300 text-xs">{r.issueType.replace(/-/g,' ')}</span>
                       </span>
                     </td>
                     <td className="px-4 py-3 text-slate-500 text-xs whitespace-nowrap">{r.ward}</td>

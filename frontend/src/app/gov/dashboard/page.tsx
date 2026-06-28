@@ -39,7 +39,7 @@ export default function GovDashboardPage() {
                 'flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all shrink-0',
                 active === id
                   ? 'bg-primary-600 text-white shadow-sm shadow-primary-200'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:border-primary-200 hover:text-primary-600'
+                  : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary-200 hover:text-primary-600'
               )}
             >
               <Icon size={15} />

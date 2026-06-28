@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, EyeOff, Mail, Lock, Zap, ArrowRight, Chrome, User, Shield } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, Zap, ArrowRight, User, Shield, Info } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import toast, { Toaster } from 'react-hot-toast';
 import { cn } from '@/lib/utils';
-import { loginCitizen, signInWithGoogle } from '@/lib/firebaseAuth';
+import { loginCitizen } from '@/lib/firebaseAuth';
 import { useAuthStore } from '@/store/authStore';
 
 type Role    = 'citizen' | 'government';
@@ -66,28 +66,26 @@ export default function LoginPage() {
     }
   };
 
-  // ── Google ─────────────────────────────────────────────────────────────
-  const handleGoogle = async () => {
-    setLoading(true);
-    try {
-      const profile = await signInWithGoogle();
-      setUser(profile);
-      toast.success('Signed in with Google!');
-      router.push('/citizen/dashboard');
-    } catch {
-      toast.error('Google sign-in failed. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
-  // ── Government login (mock for now) ────────────────────────────────────
+
+  // ── Government login — fixed admin credentials ─────────────────────────
+  const GOV_EMAIL = 'admin123@gmail.com';
+  const GOV_PASSWORD = 'admin@123';
+
   const handleGovLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!email.trim() || !password) {
+      toast.error('Please enter your email and password');
+      return;
+    }
     setLoading(true);
     await new Promise(r => setTimeout(r, 600));
-    toast.success(`Welcome, ${govRoles.find(g => g.id === govRole)?.label}!`);
-    router.push('/gov/dashboard');
+    if (email.trim() === GOV_EMAIL && password === GOV_PASSWORD) {
+      toast.success(`Welcome, ${govRoles.find(g => g.id === govRole)?.label}!`);
+      router.push('/gov/dashboard');
+    } else {
+      toast.error('Invalid credentials. Please use the admin credentials shown below.');
+    }
     setLoading(false);
   };
 
@@ -228,17 +226,7 @@ export default function LoginPage() {
                     : <span className="flex items-center gap-2">Sign In <ArrowRight size={15}/></span>}
                 </button>
 
-                {/* Divider */}
-                <div className="flex items-center gap-3">
-                  <div className="flex-1 h-px bg-slate-100 dark:bg-slate-700"/>
-                  <span className="text-xs text-slate-400">or</span>
-                  <div className="flex-1 h-px bg-slate-100 dark:bg-slate-700"/>
-                </div>
 
-                <button type="button" onClick={handleGoogle} disabled={loading}
-                  className="btn-secondary w-full justify-center py-2.5 disabled:opacity-50">
-                  <Chrome size={15} className="text-slate-500"/> Continue with Google
-                </button>
 
                 {/* Register link */}
                 <div className="text-center pt-1">
@@ -332,10 +320,23 @@ export default function LoginPage() {
                     : <span className="flex items-center gap-2">Sign In <ArrowRight size={15}/></span>}
                 </button>
 
-                <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-                  Don&apos;t have an account?{' '}
-                  <Link href="/register" className="text-primary-600 font-semibold hover:text-primary-700">Create Account</Link>
-                </p>
+                {/* Admin credentials hint */}
+                <div className="rounded-xl border border-primary-200 dark:border-primary-700 bg-primary-50/60 dark:bg-primary-900/30 p-3.5">
+                  <div className="flex items-start gap-2">
+                    <Info size={15} className="text-primary-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-semibold text-primary-700 dark:text-primary-300 mb-1.5">Default Admin Credentials</p>
+                      <div className="space-y-1">
+                        <p className="text-xs text-primary-600 dark:text-primary-400">
+                          <span className="font-medium">Email:</span> admin123@gmail.com
+                        </p>
+                        <p className="text-xs text-primary-600 dark:text-primary-400">
+                          <span className="font-medium">Password:</span> admin@123
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </motion.form>
             )}
           </AnimatePresence>

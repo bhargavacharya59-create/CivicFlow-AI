@@ -18,7 +18,7 @@ function SummaryCard({ label, value, sub, color, up }: { label: string; value: s
   return (
     <div className="card">
       <p className={`text-2xl font-bold ${color}`}>{value}</p>
-      <p className="text-sm text-slate-600 font-medium mt-0.5">{label}</p>
+      <p className="text-sm text-slate-600 dark:text-slate-300 font-medium mt-0.5">{label}</p>
       <p className={`text-xs flex items-center gap-1 mt-1 ${up ? 'text-green-600' : 'text-red-500'}`}>
         {up ? <TrendingUp size={11}/> : <TrendingDown size={11}/>} {sub}
       </p>
@@ -32,7 +32,7 @@ export default function AnalyticsSection() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-slate-800">City Analytics Dashboard</h2>
+          <h2 className="text-lg font-bold text-slate-800 dark:text-white">City Analytics Dashboard</h2>
           <p className="text-sm text-slate-400 mt-0.5">Real-time performance metrics · Jun 2025</p>
         </div>
         <button onClick={() => toast.success('Exporting report PDF…')} className="btn-primary text-sm">
@@ -51,7 +51,7 @@ export default function AnalyticsSection() {
       {/* Row 1 — trend + monthly */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         <div className="card">
-          <h3 className="font-semibold text-slate-800 mb-4">Report Trend (7 Days)</h3>
+          <h3 className="font-semibold text-slate-800 dark:text-white mb-4">Report Trend (7 Days)</h3>
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart data={complaintTrend} margin={{ top:4, right:4, left:-20, bottom:0 }}>
               <defs>
@@ -76,7 +76,7 @@ export default function AnalyticsSection() {
         </div>
 
         <div className="card">
-          <h3 className="font-semibold text-slate-800 mb-4">Monthly Comparison</h3>
+          <h3 className="font-semibold text-slate-800 dark:text-white mb-4">Monthly Comparison</h3>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={monthlyData} margin={{ top:4, right:4, left:-20, bottom:0 }} barSize={14}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
@@ -94,7 +94,7 @@ export default function AnalyticsSection() {
       {/* Row 2 — category pie + ward bar + radar */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="card">
-          <h3 className="font-semibold text-slate-800 mb-4">Issue Categories</h3>
+          <h3 className="font-semibold text-slate-800 dark:text-white mb-4">Issue Categories</h3>
           <ResponsiveContainer width="100%" height={220}>
             <PieChart>
               <Pie data={categoryData} cx="50%" cy="50%" innerRadius={52} outerRadius={82} paddingAngle={3} dataKey="value">
@@ -107,7 +107,7 @@ export default function AnalyticsSection() {
         </div>
 
         <div className="card">
-          <h3 className="font-semibold text-slate-800 mb-4">Ward-wise Reports</h3>
+          <h3 className="font-semibold text-slate-800 dark:text-white mb-4">Ward-wise Reports</h3>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={wardData} margin={{ top:4, right:4, left:-20, bottom:0 }} barSize={20}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
@@ -122,7 +122,7 @@ export default function AnalyticsSection() {
         </div>
 
         <div className="card">
-          <h3 className="font-semibold text-slate-800 mb-4">Department Performance</h3>
+          <h3 className="font-semibold text-slate-800 dark:text-white mb-4">Department Performance</h3>
           <ResponsiveContainer width="100%" height={220}>
             <RadarChart data={deptPerformance}>
               <PolarGrid stroke="#f1f5f9" />
@@ -140,24 +140,24 @@ export default function AnalyticsSection() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50/60">
+              <tr className="bg-slate-50/60 dark:bg-slate-700/50">
                 {['Issue Type','Total','Resolved','Pending','Resolution %'].map(h => (
-                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">{h}</th>
+                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-slate-50 dark:divide-slate-700">
               {issueTypeBreakdown.map(row => {
                 const pct = Math.round((row.resolved / row.total) * 100);
                 return (
-                  <tr key={row.type} className="hover:bg-slate-50/60 transition">
-                    <td className="px-4 py-3 font-medium text-slate-700">{row.type}</td>
-                    <td className="px-4 py-3 text-slate-600">{row.total}</td>
+                  <tr key={row.type} className="hover:bg-slate-50/60 dark:hover:bg-slate-700/40 transition">
+                    <td className="px-4 py-3 font-medium text-slate-700 dark:text-slate-200">{row.type}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{row.total}</td>
                     <td className="px-4 py-3 text-green-600 font-medium">{row.resolved}</td>
                     <td className="px-4 py-3 text-amber-600 font-medium">{row.pending}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <div className="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="w-20 h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
                           <div className="h-full rounded-full bg-primary-500" style={{ width:`${pct}%` }} />
                         </div>
                         <span className={`text-sm font-medium ${pct >= 85 ? 'text-green-600' : pct >= 70 ? 'text-primary-600' : 'text-amber-600'}`}>{pct}%</span>

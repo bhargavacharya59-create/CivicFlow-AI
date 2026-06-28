@@ -209,25 +209,25 @@ export default function DisasterMapSection() {
         {/* Sidebar — live from store */}
         <div className="space-y-3">
           <div className="card">
-            <h3 className="font-semibold text-sm text-slate-700 mb-3">Incident Summary</h3>
+            <h3 className="font-semibold text-sm text-slate-700 dark:text-slate-200 mb-3">Incident Summary</h3>
             {[
               { label:'Critical', count:reports.filter(r=>r.priority==='critical').length, color:'bg-red-500' },
               { label:'High',     count:reports.filter(r=>r.priority==='high').length,     color:'bg-orange-400' },
               { label:'Medium',   count:reports.filter(r=>r.priority==='medium').length,   color:'bg-amber-400' },
               { label:'Low',      count:reports.filter(r=>r.priority==='low').length,      color:'bg-green-400' },
             ].map(s => (
-              <div key={s.label} className="flex items-center justify-between py-2 border-b border-slate-50 last:border-0">
+              <div key={s.label} className="flex items-center justify-between py-2 border-b border-slate-50 dark:border-slate-700 last:border-0">
                 <div className="flex items-center gap-2">
                   <span className={cn('w-2.5 h-2.5 rounded-full', s.color)} />
-                  <span className="text-sm text-slate-600">{s.label}</span>
+                  <span className="text-sm text-slate-600 dark:text-slate-300">{s.label}</span>
                 </div>
-                <span className="text-sm font-bold text-slate-700">{s.count}</span>
+                <span className="text-sm font-bold text-slate-700 dark:text-white">{s.count}</span>
               </div>
             ))}
           </div>
 
           <div className="card">
-            <h3 className="font-semibold text-sm text-slate-700 mb-3">By Issue Type</h3>
+            <h3 className="font-semibold text-sm text-slate-700 dark:text-slate-200 mb-3">By Issue Type</h3>
             {Object.entries(issueColor).map(([type, color]) => {
               const count = reports.filter(r => r.issueType === type).length;
               if (count === 0) return null;
@@ -235,13 +235,13 @@ export default function DisasterMapSection() {
                 <div key={type} className="flex items-center justify-between py-1.5">
                   <div className="flex items-center gap-2">
                     <span>{issueEmoji[type]}</span>
-                    <span className="text-xs text-slate-600 capitalize">{type.replace(/-/g,' ')}</span>
+                    <span className="text-xs text-slate-600 dark:text-slate-300 capitalize">{type.replace(/-/g,' ')}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div className="w-16 h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
                       <div className="h-full rounded-full" style={{ width:`${(count/Math.max(reports.length,1))*100}%`, background:color }} />
                     </div>
-                    <span className="text-xs font-bold text-slate-700 w-4 text-right">{count}</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-white w-4 text-right">{count}</span>
                   </div>
                 </div>
               );
